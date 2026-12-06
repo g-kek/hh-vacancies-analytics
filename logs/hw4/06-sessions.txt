@@ -1,0 +1,4 @@
+ZooKeeper zk2 — выдержка из серверного журнала (MSK)
+
+2026-12-07 01:16:51,822 [myid:] - INFO  [SessionTracker:o.a.z.s.ZooKeeperServer@730] - Expiring session 0x2000011112b0000, timeout of 10000ms exceeded
+2026-12-07 01:18:01,823 [myid:] - INFO  [SessionTracker:o.a.z.s.ZooKeeperServer@730] - Expiring session 0x100001111280002, timeout of 10000ms exceeded

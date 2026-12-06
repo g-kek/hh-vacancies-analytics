@@ -18,3 +18,5 @@ dist/
 htmlcov/
 .coverage
 *.log
+
+/reports/hw4.pdf

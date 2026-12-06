@@ -1,0 +1,112 @@
+2026-12-07 01:14:51 MSK
+
+$ .runtime/hw4/zk2/bin/zkServer.sh stop
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Stopping zookeeper ... STOPPED
+exit=0
+
+$ .runtime/hw4/zk1/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk1/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+exit=0
+
+$ .runtime/hw4/zk2/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Client port found: 2182. Client address: 127.0.0.1. Client SSL: false.
+Error contacting service. It is probably not running.
+exit=1
+
+$ .runtime/hw4/zk3/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Client port found: 2183. Client address: 127.0.0.1. Client SSL: false.
+Mode: leader
+exit=0
+
+$ .runtime/hw4/zk1/bin/zkCli.sh -server 127.0.0.1:2181
+Connecting to 127.0.0.1:2181
+2026-12-07 01:14:53,661 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2181, session id = 0x100000f8af50000, negotiated timeout = 30000
+[zk: 127.0.0.1:2181(CONNECTED) 0] Created /hw4-quorum
+[zk: 127.0.0.1:2181(CONNECTED) 1] two-of-three
+[zk: 127.0.0.1:2181(CONNECTED) 2]
+
+$ .runtime/hw4/zk3/bin/zkServer.sh stop
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Stopping zookeeper ... STOPPED
+exit=0
+
+$ .runtime/hw4/zk1/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk1/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: 127.0.0.1. Client SSL: false.
+Error contacting service. It is probably not running.
+exit=1
+
+$ .runtime/hw4/zk2/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Client port found: 2182. Client address: 127.0.0.1. Client SSL: false.
+Error contacting service. It is probably not running.
+exit=1
+
+$ .runtime/hw4/zk3/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Client port found: 2183. Client address: 127.0.0.1. Client SSL: false.
+Error contacting service. It is probably not running.
+exit=1
+
+$ .venv/bin/python (проверка TCP и старта сессии на 2181)
+Connection dropped: socket connection broken
+Connection dropped: socket connection broken
+Connection dropped: socket connection broken
+Connection dropped: socket connection broken
+Connection dropped: socket connection broken
+Connection dropped: socket connection broken
+Failed connecting to Zookeeper within the connection retry policy.
+TCP 127.0.0.1:2181 доступен
+KazooTimeoutError: Connection time-out
+
+$ .runtime/hw4/zk2/bin/zkServer.sh start
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+exit=0
+
+$ .runtime/hw4/zk3/bin/zkServer.sh start
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+exit=0
+
+$ .runtime/hw4/zk1/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk1/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: 127.0.0.1. Client SSL: false.
+Mode: leader
+exit=0
+
+$ .runtime/hw4/zk2/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Client port found: 2182. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+exit=0
+
+$ .runtime/hw4/zk3/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Client port found: 2183. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+exit=0
+
+$ .runtime/hw4/zk1/bin/zkCli.sh -server 127.0.0.1:2183
+Connecting to 127.0.0.1:2183
+2026-12-07 01:15:06,327 [myid:127.0.0.1:2183] - INFO  [main-SendThread(127.0.0.1:2183):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2183, session id = 0x300000fba9f0000, negotiated timeout = 30000
+[zk: 127.0.0.1:2183(CONNECTED) 0] two-of-three
+[zk: 127.0.0.1:2183(CONNECTED) 1]

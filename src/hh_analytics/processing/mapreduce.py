@@ -89,6 +89,13 @@ def chunks(rows, size):
         yield part
 
 
+def pack_counts(counts):
+    return [
+        {"skills": list(key[1:]), "count": value}
+        for key, value in sorted(counts.items())
+    ]
+
+
 def run(
     cap,
     mode="combined",
@@ -189,10 +196,7 @@ def run(
         "chunk_rows": chunk_size,
         "events": events,
         "compute_seconds": perf_counter() - start,
-        "counts": [
-            {"skills": list(key[1:]), "count": value}
-            for key, value in sorted(counts.items())
-        ],
+        "counts": pack_counts(counts),
     }
     path = output or ROOT / f"results/counts/mapreduce_{mode}_k{cap}.json"
     save_json(path, result)

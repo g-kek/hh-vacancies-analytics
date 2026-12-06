@@ -17,6 +17,10 @@ docker compose up -d
 .venv/bin/hh run
 ```
 
+## ДЗ № 4. Apache ZooKeeper
+
+[Журналы экспериментов](logs/hw4/)
+
 ## ДЗ №5. Kubernetes
 
 [Воспроизведение экспериментов](k8s/README.md) · [Отчёт](reports/hw5.md) ·

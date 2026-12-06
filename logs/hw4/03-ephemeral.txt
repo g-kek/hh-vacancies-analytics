@@ -1,0 +1,17 @@
+2026-12-07T01:16:02.542+03:00 [A] $ .runtime/hw4/zk1/bin/zkCli.sh -server 127.0.0.1:2181
+2026-12-07T01:16:02.783+03:00 [A] 2026-12-07 01:16:02,783 [myid:127.0.0.1:2181] - INFO  [main-SendThread(127.0.0.1:2181):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2181, session id = 0x10000108a990000, negotiated timeout = 30000
+2026-12-07T01:16:02.784+03:00 [A] WatchedEvent state:SyncConnected type:None path:null zxid: -1
+2026-12-07T01:16:02.784+03:00 [B] $ .runtime/hw4/zk1/bin/zkCli.sh -server 127.0.0.1:2182
+2026-12-07T01:16:03.023+03:00 [B] 2026-12-07 01:16:03,023 [myid:127.0.0.1:2182] - INFO  [main-SendThread(127.0.0.1:2182):o.a.z.ClientCnxn$SendThread@1438] - Session establishment complete on server localhost/127.0.0.1:2182, session id = 0x20000108a9c0000, negotiated timeout = 30000
+2026-12-07T01:16:03.024+03:00 [B] WatchedEvent state:SyncConnected type:None path:null zxid: -1
+2026-12-07T01:16:03.024+03:00 [A] > create -e /hw4-ephemeral session-payload
+2026-12-07T01:16:03.053+03:00 [A] [zk: 127.0.0.1:2181(CONNECTED) 0] Created /hw4-ephemeral
+2026-12-07T01:16:03.053+03:00 [B] > get -s /hw4-ephemeral
+2026-12-07T01:16:03.255+03:00 [B] [zk: 127.0.0.1:2182(CONNECTED) 0] session-payload
+2026-12-07T01:16:03.261+03:00 [B] ephemeralOwner = 0x10000108a990000
+2026-12-07T01:16:03.261+03:00 [A] > quit
+2026-12-07T01:16:03.410+03:00 [A] zkCli завершился с кодом 0
+2026-12-07T01:16:03.410+03:00 [B] > get /hw4-ephemeral
+2026-12-07T01:16:03.417+03:00 [B] [zk: 127.0.0.1:2182(CONNECTED) 1] Node does not exist: /hw4-ephemeral
+2026-12-07T01:16:03.417+03:00 [B] > quit
+2026-12-07T01:16:03.566+03:00 [B] zkCli завершился с кодом 1

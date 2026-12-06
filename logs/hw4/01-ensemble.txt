@@ -1,0 +1,45 @@
+2026-12-07 01:14:47 MSK
+JAVA_HOME=.runtime/hw4/java17/Contents/Home
+openjdk version "17.0.21.1" 2026-11-17 LTS
+OpenJDK Runtime Environment Corretto-17.0.21.1.2 (build 17.0.21.1+2-LTS)
+OpenJDK 64-Bit Server VM Corretto-17.0.21.1.2 (build 17.0.21.1+2-LTS, mixed mode, sharing)
+e999626df06de30dc8bb53bb51da9bb786b1658406adafc6b92f104d72ca25e869f70a57c83a726f8b9558cc0fb519fc20f201aa5d6da09884bc4be5fe6dd3b0  .runtime/hw4/apache-zookeeper-3.9.6-bin.tar.gz
+
+$ .runtime/hw4/zk1/bin/zkServer.sh start
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk1/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+exit=0
+
+$ .runtime/hw4/zk2/bin/zkServer.sh start
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+exit=0
+
+$ .runtime/hw4/zk3/bin/zkServer.sh start
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Starting zookeeper ... STARTED
+exit=0
+
+$ .runtime/hw4/zk1/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk1/bin/../conf/zoo.cfg
+Client port found: 2181. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+exit=0
+
+$ .runtime/hw4/zk2/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk2/bin/../conf/zoo.cfg
+Client port found: 2182. Client address: 127.0.0.1. Client SSL: false.
+Mode: leader
+exit=0
+
+$ .runtime/hw4/zk3/bin/zkServer.sh status
+ZooKeeper JMX enabled by default
+Using config: .runtime/hw4/zk3/bin/../conf/zoo.cfg
+Client port found: 2183. Client address: 127.0.0.1. Client SSL: false.
+Mode: follower
+exit=0

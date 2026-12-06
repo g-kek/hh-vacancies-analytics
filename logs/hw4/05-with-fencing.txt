@@ -1,0 +1,28 @@
+2026-12-07T01:17:45.574+03:00 $ FENCING=1 .venv/bin/python -m hh_analytics.coordinator --run-id with-fencing --name leader --chunk-delay 0.2
+2026-12-07T01:17:45.809+03:00 2026-12-07 01:17:45,788 [leader] стал лидером: эпоха=1
+2026-12-07T01:17:45.809+03:00 $ FENCING=1 .venv/bin/python -m hh_analytics.coordinator --run-id with-fencing --name standby --chunk-delay 0.2
+2026-12-07T01:17:46.020+03:00 2026-12-07 01:17:46,010 [standby] участвую в выборах
+2026-12-07T01:17:50.359+03:00 2026-12-07 01:17:50,357 [leader] сохранил чекпоинт: батчей=20, строк=40000
+2026-12-07T01:17:50.359+03:00 $ kill -STOP 6716
+2026-12-07T01:17:50.363+03:00 $ ps -o state= -p 6716 → T
+2026-12-07T01:18:01.852+03:00 2026-12-07 01:18:01,851 [standby] стал лидером: эпоха=2
+2026-12-07T01:18:01.852+03:00 Смена лидера через 11.493 с
+2026-12-07T01:18:01.907+03:00 2026-12-07 01:18:01,888 [standby] восстановил чекпоинт эпохи 1: батчей=20, строк=40000
+2026-12-07T01:18:26.555+03:00 2026-12-07 01:18:26,551 [standby] совпало с ДЗ № 3: строк=229388, вакансий=3847, пар=58598, SHA-256=39ff3de5389bcf33af6acdb491cae5ca7c768d980941a566ac6c60dbccfbd803
+2026-12-07T01:18:26.836+03:00 2026-12-07 01:18:26,813 [standby] записал результат: эпоха=2, версия=1
+2026-12-07T01:18:26.884+03:00 get -s /hh-hw4/with-fencing/result
+{"epoch": 2, "coordinator": "standby", "file": "result-2.json", "sha256": "39ff3de5389bcf33af6acdb491cae5ca7c768d980941a566ac6c60dbccfbd803"}
+dataVersion = 1
+Квитанции: ['published-2']
+2026-12-07T01:18:30.369+03:00 $ kill -CONT 6716 (пауза 40.010 с)
+2026-12-07T01:18:52.909+03:00 2026-12-07 01:18:52,898 [leader] совпало с ДЗ № 3: строк=229388, вакансий=3847, пар=58598, SHA-256=39ff3de5389bcf33af6acdb491cae5ca7c768d980941a566ac6c60dbccfbd803
+2026-12-07T01:18:53.171+03:00 2026-12-07 01:18:53,171 [leader] публикация отклонена: BadVersionError, эпоха=1
+2026-12-07T01:18:53.321+03:00 get -s /hh-hw4/with-fencing/result
+{"epoch": 2, "coordinator": "standby", "file": "result-2.json", "sha256": "39ff3de5389bcf33af6acdb491cae5ca7c768d980941a566ac6c60dbccfbd803"}
+dataVersion = 1
+Квитанции: ['published-2']
+2026-12-07T01:18:53.322+03:00 $ .runtime/hw4/zk1/bin/zkCli.sh -server 127.0.0.1:2181
+[zk: 127.0.0.1:2181(CONNECTED) 0] {"epoch": 2, "coordinator": "standby", "file": "result-2.json", "sha256": "39ff3de5389bcf33af6acdb491cae5ca7c768d980941a566ac6c60dbccfbd803"}
+dataVersion = 1
+[zk: 127.0.0.1:2181(CONNECTED) 1]
+2026-12-07T01:18:54.169+03:00 Оба координатора завершились с кодом 0. Проверки пройдены.

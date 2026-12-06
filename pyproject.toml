@@ -7,7 +7,7 @@ name = "hh-vacancies-analytics"
 version = "0.1.0"
 description = "Анализ IT-вакансий: RustFS, MapReduce и DuckDB"
 requires-python = ">=3.12"
-dependencies = ["boto3", "duckdb", "psutil", "python-dotenv"]
+dependencies = ["boto3", "duckdb", "kazoo", "psutil", "python-dotenv"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
