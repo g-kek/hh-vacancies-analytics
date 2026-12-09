@@ -30,12 +30,15 @@ def connect():
     return con
 
 
-def prepare(con):
+def prepare(con, csv_path=None):
     cfg = settings()
+    if csv_path is None:
+        csv_path = f"s3://{bucket()}/{cfg['object_key']}"
+
     con.execute(
         (ROOT / "sql/prepare.sql").read_text(),
         [
-            f"s3://{bucket()}/{cfg['object_key']}",
+            str(csv_path),
             cfg["title_regex"],
             cfg.get("c_title_regex"),
             cfg.get("c_title_regex"),
