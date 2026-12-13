@@ -1,0 +1,35 @@
+2026-12-13T22:27:25.239651+00:00 started sink 7627
+2026-12-13T22:27:25.242213+00:00 started producer 7628
+2026-12-13T22:27:28.909860+00:00 started decision 7653
+2026-12-13T22:27:32.058376+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-decision    vacancies       0          1               150             149             rdkafka-073f1143-d607-480a-8522-70db05fb840e /172.22.0.1     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          1               1               0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka
+2026-12-13T22:28:08.248034+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-decision    vacancies       0          36              150             114             rdkafka-073f1143-d607-480a-8522-70db05fb840e /172.22.0.1     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          36              36              0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka
+2026-12-13T22:28:47.990823+00:00 SIGKILL 7653 -9
+2026-12-13T22:28:49.275216+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-decision    vacancies       0          75              150             75              rdkafka-073f1143-d607-480a-8522-70db05fb840e /172.22.0.1     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          75              75              0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka
+2026-12-13T22:29:50.904887+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID     HOST            CLIENT-ID
+hw7-decision    vacancies       0          75              150             75              -               -               -
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          75              75              0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka Consumer group 'hw7-decision' has no active members.
+2026-12-13T22:30:48.037536+00:00 started decision 8025
+2026-12-13T22:30:54.710102+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-decision    vacancies       0          77              150             73              rdkafka-6d2f2215-7403-46f7-8014-fed0dd254d94 /172.22.0.1     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          77              77              0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka
+2026-12-13T22:31:46.248377+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-decision    vacancies       0          119             150             31              rdkafka-6d2f2215-7403-46f7-8014-fed0dd254d94 /172.22.0.1     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          119             119             0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka
+2026-12-13T22:32:21.001082+00:00 group snapshot GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-decision    vacancies       0          150             150             0               rdkafka-6d2f2215-7403-46f7-8014-fed0dd254d94 /172.22.0.1     rdkafka
+GROUP           TOPIC           PARTITION  CURRENT-OFFSET  LOG-END-OFFSET  LAG             CONSUMER-ID                                  HOST            CLIENT-ID
+hw7-sink        answers         0          150             150             0               rdkafka-3b127d8e-c19b-4595-ab4d-bc0342667034 /172.22.0.1     rdkafka
+2026-12-13T22:32:21.016293+00:00 finished
+2026-12-13T22:32:21.020521+00:00 started export 8144

@@ -1,0 +1,9 @@
+seconds: pause, full, active 120.046713 290.945447 166.092643
+per minute: full, active 30.933634098078873 54.18662643594635
+before and after ['2026-12-13T22:28:47.912741+00:00', 'answers', '74', '106796635'] ['2026-12-13T22:30:51.434507+00:00', 'read', 'vacancies', '75', '106768988']
+Iceberg snapshot 8461334327222071673
+rows 150 unique 150
+grade Counter({'unknown': 86, 'lead': 24, 'senior': 17, 'junior': 15, 'middle': 8})
+work_format Counter({'удалённо': 55, 'офис': 47, 'не указано': 25, 'гибрид': 23})
+read offset 75 2
+all IDs and CSV fields verified

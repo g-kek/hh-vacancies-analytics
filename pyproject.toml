@@ -11,6 +11,13 @@ dependencies = ["boto3", "duckdb", "psutil", "python-dotenv"]
 
 [project.optional-dependencies]
 dev = ["pytest"]
+streaming = [
+    "confluent-kafka==2.16.2",
+    "jsonschema[format-nongpl]==4.26.0",
+    "requests>=2.32",
+    "pyiceberg[pyarrow,sql-sqlite]==0.10.0",
+    "pyspark==3.5.8",
+]
 lakehouse = [
     "pyiceberg[pyarrow,sql-sqlite]==0.10.0",
     "pyspark==3.5.8",
@@ -19,6 +26,9 @@ lakehouse = [
 [project.scripts]
 hh = "hh_analytics.cli:main"
 hh-lakehouse = "hh_analytics.lakehouse.__main__:main"
+
+[tool.setuptools.package-data]
+"hh_analytics.streaming" = ["*.json"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
