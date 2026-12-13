@@ -18,5 +18,5 @@ dist/
 htmlcov/
 .coverage
 *.log
-/reports/hw4.pdf
+/reports/*.pdf
 /reports/hw4-lakehouse.tar.gz
